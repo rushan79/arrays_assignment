@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask Sessions Assignment</title>
+</head>
+<body>
+    <h1>Flask User Session Demo</h1>
+
+    {% if username %}
+        <!-- Display user-specific data stored in the session -->
+        <p style="color: green;">Welcome back, <strong>{{ username }}</strong>!</p>
+        <p>This data is being loaded from your active user session.</p>
+        <br>
+        <a href="{{ url_for('logout') }}">Clear Session / Logout</a>
+    {% else %}
+        <!-- Form to input data and save it into the session -->
+        <p>No session found. Please enter your name:</p>
+        <form method="POST">
+            <input type="text" name="username" placeholder="Your name..." required>
+            <button type="submit">Save to Session</button>
+        </form>
+    {% endif %}
+</body>
+</html>
